@@ -1,0 +1,193 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kill Switch" Width="440" Height="760" MinWidth="380" MinHeight="560"
+        FontFamily="Segoe UI" FontSize="14"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Ink}">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate><Rectangle Margin="-3" RadiusX="9" RadiusY="9" StrokeThickness="2" Stroke="{DynamicResource Ink}"/></ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Background" Value="{DynamicResource Surface}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16,8,16,9"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.82"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.65"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Background" Value="{DynamicResource Accent}"/>
+      <Setter Property="Foreground" Value="{DynamicResource OnAccent}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Quiet" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="10,6"/>
+    </Style>
+    <Style x:Key="Caption" TargetType="Button" BasedOn="{StaticResource Quiet}">
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="Width" Value="40"/>
+      <Setter Property="Height" Value="34"/>
+    </Style>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+      <Setter Property="Background" Value="{DynamicResource Track}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Surface}"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Width="46" Height="26" Background="Transparent">
+              <Border x:Name="track" CornerRadius="13" Background="{TemplateBinding Background}"/>
+              <Ellipse x:Name="knob" Width="20" Height="20" Margin="3" HorizontalAlignment="Left" Fill="{TemplateBinding BorderBrush}"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="track" Property="Background" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"/>
+                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="MinWidth" Value="8"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True">
+              <Track.Thumb>
+                <Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
+                  <Border Width="4" CornerRadius="2" Background="{DynamicResource Track}"/>
+                </ControlTemplate></Thumb.Template></Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MutedText" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="LineHeight" Value="21"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+    <!-- Status -->
+    <Border x:Name="Panel" Background="#56635E" TextElement.Foreground="White">
+      <StackPanel Margin="24,0,24,20">
+        <Grid Height="44" Margin="0,0,-18,0">
+          <TextBlock Text="Kill Switch" VerticalAlignment="Center" HorizontalAlignment="Left" FontWeight="SemiBold" FontSize="13"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="Minimize" Style="{StaticResource Caption}" Content="&#xE921;" ToolTip="Minimize" AutomationProperties.Name="Minimize"/>
+            <Button x:Name="CloseBtn" Style="{StaticResource Caption}" Content="&#xE8BB;" ToolTip="Close window (protection stays on)" AutomationProperties.Name="Close window"/>
+          </StackPanel>
+        </Grid>
+        <Grid Margin="0,10,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock x:Name="Headline" Text="Starting…" FontFamily="Bahnschrift, Segoe UI" FontSize="32" FontWeight="SemiBold" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive"/>
+          <CheckBox x:Name="Master" Grid.Column="1" Style="{StaticResource Switch}" Margin="16,6,0,0" VerticalAlignment="Top"
+                    Foreground="White" Background="#55FFFFFF" BorderBrush="#26332E" AutomationProperties.Name="Protection"/>
+        </Grid>
+        <TextBlock x:Name="Detail" FontSize="13.5" LineHeight="23" Opacity="0.92" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+        <Border x:Name="FlowHost" Margin="0,20,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Protected programs -->
+    <Grid x:Name="Home" Grid.Row="1" Margin="24,18,24,14">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <Grid>
+        <TextBlock x:Name="ListTitle" Text="Apps and sites" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+        <Button x:Name="AddBtn" Style="{StaticResource Primary}" Content="Add app" HorizontalAlignment="Right"/>
+      </Grid>
+      <ScrollViewer x:Name="AppScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,-10,0" Padding="0,0,10,0" Focusable="False">
+        <StackPanel x:Name="Apps"/>
+      </ScrollViewer>
+      <StackPanel x:Name="Empty" Grid.Row="1" VerticalAlignment="Center" Margin="16,0" Visibility="Collapsed">
+        <TextBlock x:Name="EmptyTitle" Text="No apps added yet" FontWeight="SemiBold" FontSize="16" TextAlignment="Center"/>
+        <TextBlock x:Name="EmptyText" Style="{StaticResource MutedText}" TextAlignment="Center" Margin="0,8,0,0"
+                   Text="Add ChatGPT, your browser or any other app, and it will only reach the internet through your VPN."/>
+        <Button x:Name="InstallBtn" Style="{StaticResource Primary}" Content="Install protection" HorizontalAlignment="Center" Margin="0,18,0,0" Visibility="Collapsed"/>
+      </StackPanel>
+      <Button x:Name="VpnBtn" Grid.Row="2" Style="{StaticResource Quiet}" HorizontalAlignment="Left" Margin="-10,8,0,0"
+              Foreground="{DynamicResource Muted}" Content="Trusted VPNs"/>
+    </Grid>
+
+    <!-- Picker / VPN list -->
+    <Grid x:Name="Sheet" Grid.RowSpan="2" Background="{DynamicResource Bg}" Visibility="Collapsed">
+      <Grid Margin="24,0,24,18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Margin="0,40,0,0">
+          <TextBlock x:Name="SheetTitle" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <Button x:Name="SheetClose" Style="{StaticResource Btn}" Content="Back" HorizontalAlignment="Right"/>
+        </Grid>
+        <StackPanel Grid.Row="1" Margin="0,10,0,0">
+          <TextBlock x:Name="SheetText" Style="{StaticResource MutedText}"/>
+          <Border x:Name="SearchBox" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}" Margin="0,12,0,0">
+            <Grid>
+              <TextBlock x:Name="SearchHint" Text="Search apps" Foreground="{DynamicResource Muted}" Margin="14,9" IsHitTestVisible="False"/>
+              <TextBox x:Name="Search" Background="Transparent" BorderThickness="0" Padding="10,8" Foreground="{DynamicResource Ink}"
+                       CaretBrush="{DynamicResource Ink}" AutomationProperties.Name="Search apps"/>
+            </Grid>
+          </Border>
+        </StackPanel>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,10,-10,0" Padding="0,0,10,0" Focusable="False">
+          <StackPanel x:Name="SheetList"/>
+        </ScrollViewer>
+        <Button x:Name="Browse" Grid.Row="3" Style="{StaticResource Btn}" Content="Choose an .exe file" Margin="0,12,0,0"/>
+      </Grid>
+    </Grid>
+
+    <!-- Confirmation and errors -->
+    <Grid x:Name="Ask" Grid.RowSpan="2" Background="#99101614" Visibility="Collapsed">
+      <Border Background="{DynamicResource Surface}" CornerRadius="12" Margin="28" Padding="22" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="AskTitle" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="AskText" Style="{StaticResource MutedText}" Margin="0,8,0,18"/>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="AskYes" Style="{StaticResource Primary}" Background="{DynamicResource Danger}" Foreground="White"/>
+            <Button x:Name="AskNo" Style="{StaticResource Btn}" Margin="8,0,0,0"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
