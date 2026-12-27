@@ -53,7 +53,7 @@
 
 باید حالت TUN روشن باشد. Kill Switch کارت شبکه‌ی VPN را می‌شناسد و حالت System Proxy کارت شبکه نمی‌سازد. مراحل برای v2rayN:
 
-1. v2rayN را با «Run as administrator» باز کنید و «Enable Tun» را روشن کنید.
+1. برنامه‌ی v2rayN را با «Run as administrator» باز کنید و «Enable Tun» را روشن کنید.
 2. به سرور وصل شوید.
 3. در Kill Switch، «Trusted VPNs» را باز کنید و کارت شبکه‌ی v2ray را روشن کنید. نام آن به نسخه‌ی برنامه بستگی دارد و معمولاً چیزی مثل `singbox_tun` یا `xray_tun` است.
 4. وقتی «Protected» نوشته شد، محافظت فعال است.
