@@ -49,6 +49,20 @@
 
 خودِ برنامه‌ی VPN را به فهرست محافظت اضافه نکنید، چون دیگر نمی‌تواند وصل شود.
 
+### استفاده با v2ray
+
+باید حالت TUN روشن باشد. Kill Switch کارت شبکه‌ی VPN را می‌شناسد و حالت System Proxy کارت شبکه نمی‌سازد. مراحل برای v2rayN:
+
+1. v2rayN را با «Run as administrator» باز کنید و «Enable Tun» را روشن کنید.
+2. به سرور وصل شوید.
+3. در Kill Switch، «Trusted VPNs» را باز کنید و کارت شبکه‌ی v2ray را روشن کنید. نام آن به نسخه‌ی برنامه بستگی دارد و معمولاً چیزی مثل `singbox_tun` یا `xray_tun` است.
+4. وقتی «Protected» نوشته شد، محافظت فعال است.
+
+اگر TUN خاموش باشد، حتی با v2ray وصل هم «VPN is down» می‌بینید. برنامه‌هایی که از پروکسی سیستم استفاده می‌کنند ممکن است باز شوند، ولی بقیه‌ی برنامه‌های انتخاب‌شده آفلاین می‌مانند.
+
+- خود v2rayN را به فهرست محافظت اضافه نکنید.
+- سایت‌هایی که در Routing روی direct هستند با IP واقعی شما باز می‌شوند و Kill Switch جلوی آن را نمی‌گیرد.
+
 ### وضعیت‌ها
 
 | نوشته‌ی پنجره | معنی |
@@ -137,6 +151,20 @@ These are trusted automatically: Windscribe, OpenVPN, WireGuard, NordVPN, Proton
 For any other VPN, connect it first, then open **Trusted VPNs** and switch it on. Only trust a connection you are sure is a VPN.
 
 Do not add the VPN app itself to the protected list, because it could no longer connect.
+
+### Using v2ray
+
+TUN mode must be on. Kill Switch recognizes a VPN by its network adapter, and System Proxy mode does not create one. For v2rayN:
+
+1. Open v2rayN with **Run as administrator** and turn on **Enable Tun**.
+2. Connect to your server.
+3. In Kill Switch, open **Trusted VPNs** and switch on the v2ray adapter. Its name depends on the version and is usually something like `singbox_tun` or `xray_tun`.
+4. Protection is active when the window says **Protected**.
+
+With TUN off, you will see **VPN is down** even while v2ray is connected. Apps that use the system proxy may still work, but other selected apps stay offline.
+
+- Do not add v2rayN itself to the protected list.
+- Sites set to **direct** in v2ray's routing rules open with your real IP address, and Kill Switch does not stop that.
 
 ### Status messages
 
