@@ -93,6 +93,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 فایل `KillSwitch.exe` در همان پوشه ساخته می‌شود.
 
+### لایسنس
+
+این پروژه با [لایسنس MIT](LICENSE) منتشر شده است. استفاده، تغییر و بازنشر آن آزاد است، به شرطی که متن لایسنس همراهش بماند.
+
 </div>
 
 ---
@@ -186,3 +190,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 `KillSwitch.exe` is created in the same folder.
+
+### License
+
+Released under the [MIT License](LICENSE). You may use, change and share it as long as you keep the license text.
